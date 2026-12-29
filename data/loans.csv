@@ -1,0 +1,6 @@
+loan_id,borrower,phone_code,balance,monthly_payment,next_due_date,days_past_due,status
+ln-1001,Asha Rao,4821,250000,1650,2027-01-05,0,Current
+LN-1002,John Miller,7390,180500,1210,2026-11-10,45,delinquent
+LN-1003,Priya Nair,1564,320000,2100,2026-08-25,120,DEFAULT
+LN-1003,Priya Nair,1564,320000,2100,2026-08-25,120,DEFAULT
+LN-1004,Sam Lee,9042,,990,2027-01-12,10,current
