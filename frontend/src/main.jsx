@@ -75,7 +75,8 @@ function App() {
   return (
     <main>
       <h1>Loan call desk</h1>
-      <button onClick={startCall}>{token ? "Start a new call" : "Start call"}</button>
+      <button onClick={startCall}disabled={busy}>
+      {token ? "Start a new call" : "Start call"}</button>
       {log.map((line, i) => <p key={i}>{line}</p>)}
       {token && !verified && (
         <form onSubmit={verify}>
