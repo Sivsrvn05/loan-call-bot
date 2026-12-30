@@ -24,6 +24,7 @@ function App() {
   const [verified, setVerified] = useState(false);
   const [log, setLog] = useState([]);
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
 
   const say = (text) => { setLog((l) => [...l, `Bot: ${text}`]); speak(text); };
   const run = (fn) => async (e) => {
@@ -45,10 +46,15 @@ function App() {
   });
 
   async function send(question) {
-    setLog((l) => [...l, `You: ${question}`]);
+      setBusy(true);
+  setLog((l) => [...l, `You: ${question}`]);
+  try {
     const data = await post("/api/ask", { token, question });
     say(data.answer + (data.needs_review ? " A staff member will need to review this." : ""));
+  } finally {
+    setBusy(false);
   }
+}
 
   const typed = run(async (e) => {
     const form = e.target;
@@ -75,16 +81,17 @@ function App() {
         <form onSubmit={verify}>
           <input name="loan_id" aria-label="Loan number" placeholder="Loan number" required />
           <input name="code" aria-label="Phone code" placeholder="4 digit code" type="password" pattern="[0-9]{4}" required />
-          <button>Verify</button>
+          <button disabled={busy}>Verify</button>
         </form>
       )}
       {token && (
         <form onSubmit={typed}>
           <input name="question" aria-label="Question" placeholder="Ask a question" minLength={3} required />
-          <button>Send</button>
-          {Recognition && <button type="button" onClick={listen}>Speak</button>}
+          <button disabled={busy}>Send</button>
+          {Recognition && <button type="button" onClick={listen} disabled={busy}>Speak</button>}
         </form>
       )}
+      {busy && <p role="status">Bot is thinking…</p>}
       {error && <p role="alert">{error}</p>}
     </main>
   );
