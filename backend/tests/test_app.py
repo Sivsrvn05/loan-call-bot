@@ -42,3 +42,10 @@ def test_verification_locks_after_three_failures(monkeypatch):
 def test_ask_needs_a_call():
     body = {"token": "fake", "question": "What is my balance?"}
     assert TestClient(app).post("/api/ask", json=body).status_code == 401
+
+def test_unknown_answer_is_replaced(monkeypatch):
+    fake = FakeListChatModel(responses=["I don't know. Want a plan?"])
+    monkeypatch.setattr(graph, "get_llm", lambda: fake)
+    out = graph.answer({"question": "Can I change my due date?"})
+    assert out["answer"] == ("I do not have that information. "
+                             "Please speak to a servicing agent.")
