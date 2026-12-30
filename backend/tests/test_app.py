@@ -49,3 +49,15 @@ def test_unknown_answer_is_replaced(monkeypatch):
     out = graph.answer({"question": "Can I change my due date?"})
     assert out["answer"] == ("I do not have that information. "
                              "Please speak to a servicing agent.")
+
+
+def test_lock_expires(monkeypatch):
+    monkeypatch.setattr(mcp_client, "verify_caller", lambda _, code: code == "1111")
+    now = [1000.0]
+    monkeypatch.setattr(call.time, "time", lambda: now[0])
+    token, _ = call.start()
+    for _i in range(3):
+        call.verify(token, "LN-8", "0000")
+    assert call.verify(token, "LN-8", "1111") is False
+    now[0] += 301
+    assert call.verify(token, "LN-8", "1111") is True
