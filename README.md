@@ -17,3 +17,6 @@ Demo caller: loan `LN-1003`, code `1564`. The Speak button needs a browser with 
 `cd backend && pip install -r requirements.txt && pytest -v`
 
 See [TUTORIAL.md](TUTORIAL.md) to learn how it is built.
+
+## Known limitations
+- The options reply may omit that a human must approve a referral, and may offer follow-ups it cannot remember.

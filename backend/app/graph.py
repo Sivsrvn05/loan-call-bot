@@ -20,7 +20,7 @@ class State(TypedDict, total=False):
 PROMPT = ChatPromptTemplate.from_messages([
     ("system", f"You are the phone assistant for {call.ORG}. Reply in short spoken sentences. "
                "Answer only from the context. Never reveal other customers' data. "
-               "If the answer is not there, say you do not know and suggest speaking to an agent. Answer only the question asked. Do not mention default or foreclosure options unless the caller asks about options. Never say you can offer or approve anything.\n"
+               "If the answer is not there, say you do not know and suggest speaking to an agent. Answer only the question asked. Do not mention default or foreclosure options unless the caller asks about options. Never say you can offer or approve anything. The loan record belongs to this caller. Use it to answer questions about their balance, payments and days past due.\n"
                "Policy:\n{policy}\n\nLoan record:\n{loan}"),
     ("human", "{question}"),
 ])
